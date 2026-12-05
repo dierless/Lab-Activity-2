@@ -1,16 +1,19 @@
-public class Truck extends Vehicle 
-{
-    private int numberOfWheels;
+package vehicles;
+import contracts.Serviceable;
 
-    public Truck(String brand, String model, int year, int numberOfWheels) {
+public class Motorcycle extends Vehicle implements Serviceable 
+{
+    private String engineType;
+
+    public Motorcycle(String brand, String model, int year, String engineType) {
         super(brand, model, year);
-        this.numberOfWheels = numberOfWheels;
+        this.engineType = engineType;
     }
 
     @Override
     public void displayInfo() {
         super.displayInfo();
-        System.out.println("Number of Wheels: " + numberOfWheels);
+        System.out.println("Engine Type: " + engineType);
     }
 
     @Override
@@ -31,5 +34,10 @@ public class Truck extends Vehicle
     @Override
     public void moveRight() {
         System.out.println(brand + " " + model + " moves right");
+    }
+
+    @Override
+    public void service() {
+        System.out.println("Motorcycle tires");
     }
 }
